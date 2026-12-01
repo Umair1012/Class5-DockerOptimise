@@ -170,3 +170,24 @@ Check it with `tail -f app.log` and stop it with `kill PID`, where `PID` is the
 process ID printed after starting it. Flask's built-in server is suitable for
 development and learning. A production deployment should use a WSGI server and
 an HTTPS reverse proxy.
+
+## Run with Docker
+
+Build the image:
+
+```bash
+docker build -t flask-mysql-app .
+```
+
+Run the container, passing the MySQL settings from your `.env` file:
+
+```bash
+docker run --rm --env-file .env -p 5000:5000 flask-mysql-app
+```
+
+The application is then available at:
+
+```text
+http://localhost:5000/
+http://localhost:5000/db-check
+```

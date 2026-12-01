@@ -1,7 +1,7 @@
 import os
 
 from dotenv import load_dotenv
-from flask import Flask, jsonify
+from flask import Flask, jsonify, render_template
 import mysql.connector
 from mysql.connector import Error
 
@@ -24,7 +24,7 @@ def database_connection():
 
 @app.get("/")
 def home():
-    return jsonify(message="Flask application is running")
+    return render_template("index.html")
 
 
 @app.get("/db-check")
